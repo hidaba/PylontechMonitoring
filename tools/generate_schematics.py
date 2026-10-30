@@ -544,8 +544,6 @@ draw.text((tbl_x + 215, warn_y + 12), "Do NOT connect ESP8266 pins directly to t
 # Save image
 repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 out_png = os.path.join(repo_root, "Schematics.png")
-out_png_legacy = os.path.join(repo_root, "Schemetics.png")
 
 img.save(out_png, "PNG", dpi=(300, 300))
-img.save(out_png_legacy, "PNG", dpi=(300, 300))
-print("Successfully generated high-resolution Schematics.png and Schemetics.png!")
+print("Successfully generated high-resolution Schematics.png!")
