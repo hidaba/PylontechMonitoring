@@ -21,21 +21,56 @@ See the project in action on [Youtube](https://youtu.be/7VyQjKU3MsU):</br>
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=7VyQjKU3MsU" target="_blank"><img src="http://img.youtube.com/vi/7VyQjKU3MsU/0.jpg" alt="See the project in action on YouTube" width="240" height="180" border="10" /></a>
 
 
-# Parts needed and schematics:
-  * [Wemos D1 mini microcontroller](https://www.amazon.co.uk/Makerfire-NodeMcu-Development-ESP8266-Compatible/dp/B071S8MWTY/).
-  * [SparkFun MAX3232 Transceiver](https://www.sparkfun.com/products/11189).
-  * US2000B: Cable with RJ10 connector (some RJ10 cables have only two wires, make sure to buy one that has all four wires present).
-  * US2000C or US5000: Cable with RJ45 connector (see below for more details).
-  * Capacitors C1: 10uF, C2: 0.1uF (this is not strictly required, but recommended as Wemos D1 can have large current spikes).
+# Hardware Requirements & Schematics
 
-![Schematics](Schemetics.png)
+### Bill of Materials (BOM)
+* **Microcontroller:** [Wemos D1 mini (ESP8266)](https://www.amazon.co.uk/Makerfire-NodeMcu-Development-ESP8266-Compatible/dp/B071S8MWTY/) or compatible ESP8266 board.
+* **RS-232 Transceiver:** [SparkFun MAX3232 Breakout](https://www.sparkfun.com/products/11189) (or standard MAX3232 3.3V-compatible module).  
+  > [!IMPORTANT]
+  > Do **not** connect ESP8266 GPIOs directly to the Pylontech console port! Pylontech uses true RS-232 voltage levels (+/-12V) which will immediately destroy 3.3V microcontroller inputs without a MAX3232 level shifter.
+* **Filter Capacitors:**  
+  * **C1:** 10 uF (electrolytic or tantalum)  
+  * **C2:** 0.1 uF / 100 nF (ceramic)  
+  * *Recommended:* Place in parallel between 3.3V and GND to absorb ESP8266 Wi-Fi transmission power spikes and prevent brownout resets.
+* **Console Cable:**
+  * **US2000B:** 4-wire RJ10 connector cable (ensure all 4 wires/pins are present).
+  * **US2000C / US3000C / US5000 / UP2500:** Standard RJ45 (8P8C) ethernet patch cable.
 
-# US2000C/US3000C/US5000 notes:
-This battery uses RJ45 cable instead of RJ10. Schematics is the same only plug differs:
-  * RJ45 Pin 3 (white-green) = R1IN
-  * RJ45 Pin 6 (green)       = T1OUT
-  * RJ45 Pin 8 (brown)       = GND
-![image](https://user-images.githubusercontent.com/19826327/146428324-29e3f9bf-6cc3-415c-9d60-fa5ee3d65613.png)
+---
+
+### Wiring Schematic
+
+![Schematics](Schematics.png)
+
+---
+
+### Pinout Interconnection Table
+
+| Signal Function | Wemos D1 Mini | MAX3232 Logic (TTL) | MAX3232 RS-232 | US2000B (RJ10) | US2000C / US3000C / US5000 (RJ45) | Wire Color (T-568B) | Notes |
+|:---|:---|:---|:---|:---|:---|:---|:---|
+| **Power (+3.3V)** | 3V3 | VCC | — | — | — | — | Regulated 3.3V DC (stabilized with C1 & C2) |
+| **Ground (0V)** | G (GND) | GND | GND | **Pin 4** | **Pin 8** | Brown | Common 0V reference |
+| **ESP TX -> Battery RX** | TX (GPIO1) | T1 IN | T1 OUT | **Pin 2** | **Pin 6** | Green | UART 115200 baud (Console In) |
+| **Battery TX -> ESP RX** | RX (GPIO3) | R1 OUT | R1 IN | **Pin 3** | **Pin 3** | White-Green | UART 115200 baud (Console Out) |
+| **Microcontroller 5V** | Micro-USB | — | — | — | — | — | Standard 5V USB power adapter (>= 1A) |
+
+---
+
+### Connector Pinout Reference
+
+#### Option A: US2000B (RJ10 - 4P4C)
+* **Pin 1:** Not Connected (N/C)
+* **Pin 2:** Console RX <- MAX3232 T1 OUT
+* **Pin 3:** Console TX -> MAX3232 R1 IN
+* **Pin 4:** GND <-> System GND
+
+#### Option B: US2000C / US3000C / US5000 / UP2500 (RJ45 - 8P8C)
+* **Pins 1, 2, 4, 5, 7:** Not Connected (N/C)
+* **Pin 3 (White-Green):** Console TX -> MAX3232 R1 IN
+* **Pin 6 (Green):** Console RX <- MAX3232 T1 OUT
+* **Pin 8 (Brown):** GND <-> System GND
+
+![RJ45 Pinout](https://user-images.githubusercontent.com/19826327/146428324-29e3f9bf-6cc3-415c-9d60-fa5ee3d65613.png)
 
 
 # How to get going:
